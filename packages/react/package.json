@@ -1,0 +1,8 @@
+{
+  "name": "@molkun/react",
+  "version": "0.0.0",
+  "license": "MIT",
+  "dependencies": {
+    "@molkun/tokens": "workspace:^"
+  }
+}
