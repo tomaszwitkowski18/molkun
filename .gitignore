@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.turbo/
+.next/
+out/
+storybook-static/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+.claude/settings.local.json
+plugins/molkun/evals/results/
