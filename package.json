@@ -7,7 +7,12 @@
     "node": ">=26"
   },
   "scripts": {
-    "lint": "eslint .",
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint lint:root",
+    "lint:root": "eslint . --ignore-pattern \"packages/**\" --ignore-pattern \"apps/**\"",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "simple-git-hooks"
@@ -31,6 +36,7 @@
     "lint-staged": "^17.7.0",
     "prettier": "^3.10.2",
     "simple-git-hooks": "^2.14.0",
+    "turbo": "^2.11.14",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.75.0"
   }
