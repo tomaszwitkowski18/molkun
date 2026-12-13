@@ -1,0 +1,52 @@
+{
+  // Shared by every package. Packages extend it and add only what is specific to them
+  // (include, DOM libs, JSX). Paths in "include" resolve relative to the file that sets them,
+  // so they live in the package configs, never here.
+  "compilerOptions": {
+    // Language: what syntax we may write and which built-in globals exist.
+    // Vite decides the real output target at build time; this only drives type checking.
+    "target": "es2023",
+    // No "dom" here: @molkun/tokens is plain data and must not see `window`. React adds it.
+    "lib": ["es2023"],
+    // Global type packages are opt-in (the default has been [] since TS 6). Listed for clarity.
+    "types": [],
+
+    // Modules: resolve imports the way Vite does, and keep import statements as written.
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    // Every file is a module, even one without import/export (like an empty index.ts).
+    "moduleDetection": "force",
+    // Type-only imports must say `import type`, so a bundler can drop them without type info.
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+
+    // Strictness.
+    "strict": true,
+    // arr[i] and record[key] are `T | undefined`: forces a check before use.
+    "noUncheckedIndexedAccess": true,
+    // A method that overrides a base-class method must say `override`.
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    // Every code path of a function with a return type must return.
+    "noImplicitReturns": true,
+    // Only syntax that type stripping can erase: no enums, namespaces or constructor parameter
+    // properties. Public unions stay plain strings ('primary' | 'secondary'), not enums.
+    "erasableSyntaxOnly": true,
+    // Deliberately off. We write public props as `prop?: T | undefined` instead (works for
+    // consumers with or without this flag), and React Aria types its props as `prop?: T`,
+    // so with the flag on every wrapper that touches a prop before forwarding it breaks.
+    "exactOptionalPropertyTypes": false,
+    // Deliberately off. noUncheckedIndexedAccess already makes `obj.anyKey` T | undefined;
+    // this flag would only force the `obj['anyKey']` spelling (process.env['X'] and friends).
+    "noPropertyAccessFromIndexSignature": false,
+    // Deliberately off: unused code is ESLint's job (P0.5). It can warn instead of fail,
+    // ignore `_`-prefixed names, and doesn't block typecheck while code is commented out.
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+
+    // Type checking only. Vite emits JS and .d.ts later (M2).
+    "noEmit": true,
+    // Don't type-check .d.ts files inside node_modules: faster, and their bugs aren't ours.
+    "skipLibCheck": true
+  }
+}

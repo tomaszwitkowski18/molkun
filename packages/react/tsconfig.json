@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // Components run in the browser: add DOM types on top of the base language lib.
+    "lib": ["es2023", "dom", "dom.iterable"],
+    // React 17+ automatic runtime: JSX compiles to imports from react/jsx-runtime, no `import React`.
+    "jsx": "react-jsx"
+  },
+  "include": ["src"]
+}

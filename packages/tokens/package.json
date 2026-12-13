@@ -1,5 +1,8 @@
 {
   "name": "@molkun/tokens",
   "version": "0.0.0",
-  "license": "MIT"
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc"
+  }
 }
